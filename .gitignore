@@ -1,0 +1,27 @@
+# Virtual environments
+env/
+venv/
+tfenv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Uploaded files
+uploads/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Model files
+*.h5
+*.keras
+*.pth
+*.pt
+*.ckpt

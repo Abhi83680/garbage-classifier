@@ -1,0 +1,9 @@
+Pillow
+pathlib
+numpy
+matplotlib
+torchvision
+gunicorn
+flask
+tensorflow
+opencv-contrib-python
