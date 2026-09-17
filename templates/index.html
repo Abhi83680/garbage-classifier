@@ -1,91 +1,158 @@
-<html>
 {% extends 'base.html' %}
 {% block pagetitle %}
-IWI - Garbage Classification
+IWI - Garbage Classification & AI Identifier
 {% endblock pagetitle %}
 
 {% block body %}
-<div class="container my-5">
-    <!-- Header -->
-    <div class="row mb-5 text-center">
-        <div class="col-lg-10 mx-auto">
-            <h1 class="display-4" style="padding-top: 2%; font-weight: 400; color: rgb(4, 54, 4);"><b>IWI</b></h1>
-            <p class="lead" style="font-weight: 500; color: black;">Intelligent Waste Identification</p>
-        </div>
+<!-- Hero Section -->
+<section class="hero-banner">
+    <div class="container">
+        <h1 class="hero-title"><span>IWI</span> Garbage Classifier</h1>
+        <p class="hero-subtitle">Upload an image or use your device camera to instantly identify and classify waste materials for sustainable recycling.</p>
     </div>
+</section>
 
-    <!-- Three-column layout -->
-    <div class="row">
-        <!-- Info section -->
-        <div class="col-md-4 mb-4">
-            <div class="p-4 bg-white shadow rounded-lg h-100">
-                <h5><b>Why is Garbage Classification Important?</b></h5>
-                <p>Effective garbage classification improves recycling, reduces waste, and promotes sustainable practices. AI-based systems automate this process for better efficiency and accuracy.</p>
-                <p>The IWI Engine helps classify various types of garbage to support recycling efforts.</p>
+<!-- Main Container -->
+<div class="container mb-5">
+    <div class="row g-4">
+        <!-- Info Section (Left Column) -->
+        <div class="col-lg-4 col-md-6">
+            <div class="custom-card">
+                <div class="card-icon-header">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+                    <h3 class="card-title-custom">Why Classify Waste?</h3>
+                </div>
+                <p class="text-muted mb-3" style="font-size: 0.95rem;">
+                    Effective waste classification drives recycling efficiency, reduces landfill overflow, and prevents environmental contamination.
+                </p>
+                
+                <div class="p-3 bg-light rounded-3 mb-3 border">
+                    <div class="d-flex align-items-center gap-2 mb-2 text-dark font-weight-bold" style="font-weight:600;">
+                        <i class="fa-solid fa-circle-check text-success"></i> Automated AI Detection
+                    </div>
+                    <p class="small text-muted mb-0">Our machine learning engine quickly categorizes materials into cardboard, glass, metal, paper, plastic, and general trash.</p>
+                </div>
+
+                <div class="mt-auto pt-2">
+                    <div class="d-flex align-items-center gap-2 text-success font-weight-bold small">
+                        <i class="fa-solid fa-shield-halved"></i> Sustainable Recycling Support
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Upload / Camera section -->
-        <div class="col-md-4 mb-4">
-            <div class="p-4 bg-white shadow rounded-lg h-100 text-center">
-                <h5><b>Upload or Capture Garbage Image</b></h5>
+        <!-- Upload & Classifier Main Section (Center Column) -->
+        <div class="col-lg-4 col-md-6">
+            <div class="custom-card text-center">
+                <div class="card-icon-header justify-content-center mb-3">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                </div>
+                <h3 class="card-title-custom mb-2">Upload or Capture Image</h3>
+                <p class="text-muted small mb-4">Select a photo from your file library or capture live via camera.</p>
+
                 <form action="/" method="POST" enctype="multipart/form-data">
-                    <!-- File Upload -->
-                    <div class="custom-file overflow-hidden mb-3" style="border: 2px solid #ddd; padding: 10px; border-radius: 5px;">
-                        <input type="file" id="actual-btn" hidden name="image" />
-                        <label for="actual-btn" class="btn btn-outline-primary">Choose File</label>
-                        <label id="camera-btn" class="btn btn-outline-secondary">Open Camera</label>
-                        <br/>
-                        <span id="file-chosen">No file chosen</span>
+                    <!-- Dropzone upload box -->
+                    <div class="upload-dropzone">
+                        <div class="dropzone-icon">
+                            <i class="fa-regular fa-image"></i>
+                        </div>
+                        
+                        <input type="file" id="actual-btn" hidden name="image" accept="image/*" />
+                        
+                        <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+                            <label for="actual-btn" class="btn btn-primary-custom btn-sm">
+                                <i class="fa-solid fa-folder-open"></i> Choose File
+                            </label>
+                            <label id="camera-btn" class="btn btn-secondary-custom btn-sm">
+                                <i class="fa-solid fa-camera"></i> Open Camera
+                            </label>
+                        </div>
+                        
+                        <div id="file-chosen" class="file-status-badge">No file chosen</div>
                     </div>
 
-                    <!-- Camera container -->
-                    <div id="camera-container" style="display: none; margin-bottom: 10px;">
-                        <video id="camera-feed" width="320" height="240" autoplay style="border:1px solid #ccc;"></video>
-                        <br/>
-                        <button type="button" id="capture-btn" class="btn btn-success mt-2">Capture Photo</button>
+                    <!-- Camera Feed Container -->
+                    <div id="camera-container" style="display: none;" class="mb-3">
+                        <div class="camera-feed-box">
+                            <video id="camera-feed" autoplay playsinline></video>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button" id="capture-btn" class="btn btn-primary-custom btn-sm">
+                                <i class="fa-solid fa-circle-dot"></i> Capture Photo
+                            </button>
+                            <button type="button" id="close-camera-btn" class="btn btn-secondary-custom btn-sm" onclick="stopCamera()">
+                                <i class="fa-solid fa-xmark"></i> Close
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Hidden input to store captured image -->
+                    <!-- Hidden input to store captured camera image -->
                     <input type="hidden" name="captured_image" id="captured_image_input">
 
-                    <!-- Preview -->
-                    <img id="preview" src="#" alt="Image Preview" style="display: none; max-width: 100%; margin-bottom:10px;" />
+                    <!-- Image Preview Box -->
+                    <div id="preview-wrapper" class="image-preview-wrapper" style="display: none;">
+                        <img id="preview" src="#" alt="Selected Waste Image Preview" />
+                    </div>
 
-                    <!-- Submit -->
-                    <button type="submit" class="btn btn-outline-success mt-2">Submit</button>
+                    <!-- Submit Action Button -->
+                    <button type="submit" class="btn btn-primary-custom w-100 mt-3 py-2">
+                        <i class="fa-solid fa-bolt"></i> Classify Waste Image
+                    </button>
                 </form>
 
-                <!-- Prediction Result -->
-                <div id="prediction-result" style="margin-top: 15px; font-weight: bold; color: green;">
+                <!-- Prediction Result Display -->
+                <div id="prediction-result">
                     {% if prediction %}
-                        Predicted Class: {{ prediction }}
+                        <div class="prediction-alert-box">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>Predicted Class: <strong>{{ prediction }}</strong></div>
+                        </div>
                     {% endif %}
                 </div>
             </div>
         </div>
 
-        <!-- Tips section -->
-        <div class="col-md-4 mb-4">
-            <div class="p-4 bg-white shadow rounded-lg h-100">
-                <h5><b>How to Improve Recycling at Home:</b></h5>
-                <ol>
-                    <li>Sort recyclables from non-recyclables at home.</li>
-                    <li>Use clear bins to separate plastics, paper, metal, etc.</li>
-                    <li>Avoid contamination with food waste.</li>
-                    <li>Follow local recycling guidelines.</li>
-                    <li>Encourage others in your community to recycle properly.</li>
-                </ol>
+        <!-- Tips & Guidelines Section (Right Column) -->
+        <div class="col-lg-4 col-md-12">
+            <div class="custom-card">
+                <div class="card-icon-header">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="card-title-custom">Recycling Best Practices</h3>
+                </div>
+                
+                <ul class="checklist-custom">
+                    <li>Sort recyclables from non-recyclable materials at home.</li>
+                    <li>Use clear, labeled bins to separate plastics, paper, and metal.</li>
+                    <li>Rinse items to avoid contamination from organic food waste.</li>
+                    <li>Follow local municipal recycling standards and guidelines.</li>
+                    <li>Encourage neighbor & community participation in zero-waste programs.</li>
+                </ul>
+
+                <div class="mt-auto p-3 rounded-3 bg-light border border-info-subtle">
+                    <div class="d-flex align-items-center gap-2 text-primary font-weight-bold small mb-1" style="font-weight:600;">
+                        <i class="fa-solid fa-circle-info"></i> Did You Know?
+                    </div>
+                    <p class="small text-muted mb-0">Recycling 1 ton of cardboard saves over 46 gallons of oil and 17 trees.</p>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Preserved JavaScript Functionality -->
 <script>
 const actualBtn = document.getElementById('actual-btn');
 const fileChosen = document.getElementById('file-chosen');
 const preview = document.getElementById('preview');
+const previewWrapper = document.getElementById('preview-wrapper');
 const capturedInput = document.getElementById('captured_image_input');
+let mediaStream = null;
 
 // Handle file upload
 actualBtn.addEventListener('change', function () {
@@ -96,13 +163,14 @@ actualBtn.addEventListener('change', function () {
         reader.onload = function (e) {
             preview.src = e.target.result;
             preview.style.display = 'block';
+            if (previewWrapper) previewWrapper.style.display = 'flex';
             capturedInput.value = ""; // Clear camera input if file chosen
         };
         reader.readAsDataURL(file);
     }
 });
 
-// Camera button
+// Camera button trigger
 document.getElementById('camera-btn').addEventListener('click', function () {
     document.getElementById('camera-container').style.display = 'block';
     startCamera();
@@ -113,28 +181,38 @@ function startCamera() {
     const cameraFeed = document.getElementById('camera-feed');
     navigator.mediaDevices.getUserMedia({ video: true })
         .then(function (stream) {
+            mediaStream = stream;
             cameraFeed.srcObject = stream;
         })
         .catch(function (error) {
             console.log('Error accessing the camera: ', error);
+            alert('Unable to access camera. Please check permissions or upload a file.');
         });
 }
 
-// Capture photo
+// Stop camera feed
+function stopCamera() {
+    if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+    }
+    document.getElementById('camera-container').style.display = 'none';
+}
+
+// Capture photo from video feed
 document.getElementById('capture-btn').addEventListener('click', function () {
     const cameraFeed = document.getElementById('camera-feed');
     const canvas = document.createElement('canvas');
-    canvas.width = cameraFeed.videoWidth;
-    canvas.height = cameraFeed.videoHeight;
+    canvas.width = cameraFeed.videoWidth || 640;
+    canvas.height = cameraFeed.videoHeight || 480;
     canvas.getContext('2d').drawImage(cameraFeed, 0, 0);
 
     const dataUrl = canvas.toDataURL('image/jpeg');
-    capturedInput.value = dataUrl; // send to backend
+    capturedInput.value = dataUrl; // send base64 data to backend
     preview.src = dataUrl;
     preview.style.display = 'block';
+    if (previewWrapper) previewWrapper.style.display = 'flex';
     fileChosen.textContent = "Captured Image";
+    stopCamera();
 });
 </script>
-
 {% endblock body %}
-</html>

@@ -1,34 +1,77 @@
 {% extends 'base.html' %}
 {% block pagetitle %}
-Contact Us
+Contact Us - IWI Garbage Classifier
 {% endblock pagetitle %}
 
 {% block body %}
-
-<div class="row mb-5 text-center text-white laptop">
-    <div class="col-lg-10 mx-auto">
-        <h1 class="display-4" style="padding-top: 2%;font-weight: 400;color: rgb(4, 54, 4);"><b>Contact-Us</b></h1>
-        <p class="lead" style="font-weight: 500;color: black;">For Any Queries & Suggestions Contact Us.</p>
+<!-- Hero Section -->
+<section class="hero-banner">
+    <div class="container text-center">
+        <h1 class="hero-title">Contact <span>Us</span></h1>
+        <p class="hero-subtitle">Have questions, feedback, or suggestions for the Intelligent Waste Identification project? Get in touch!</p>
     </div>
-</div>
+</section>
 
-<div class="row p-3">
-    <div class="col">
-        <div class=" p-5 bg-white shadow rounded-lg" style="height: 95%;">
-            <center>
-                <h3>Abhishek Singh</h3>
-                <p class="lead" style="font-weight: 350;">Hi, I am Abhishek Singh. Currently pursuing B.Tech in Computer Science and Engineering in Artificial Intelligence. My main focus is on web development, AI, and machine learning.</p>
-            </center>
-            <div>
-                <h5>Contact Information :</h5><br>
-                <a target="_blank" href="mailto:Abhisheksigh83680@gmail.com"><img src="https://cdn-icons-png.flaticon.com/512/281/281769.png" height="40" width="40"></a> :
-                Abhisheksigh83680@gmail.com<br><br>
-                <a target="_blank" href="https://www.linkedin.com/in/abhishek-singh-859b3526b"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" height="40" width="40"></a> :
-                Abhishek Singh<br>
+<!-- Main Profile Card Section -->
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="custom-card text-center p-4 p-md-5">
+                <!-- Avatar / Icon -->
+                <div class="card-icon-wrapper mx-auto mb-4" style="width: 72px; height: 72px; font-size: 2rem; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 14px rgba(16,185,129,0.35);">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+
+                <h2 class="fw-bold mb-2">Abhishek Singh</h2>
+                <p class="text-success font-weight-bold mb-3" style="font-weight: 600;">AI & Full-Stack Web Developer</p>
+                
+                <p class="text-muted leading-relaxed px-lg-4 mb-4" style="font-size: 1.05rem;">
+                    Pursuing B.Tech in Computer Science and Engineering specializing in Artificial Intelligence. Passionate about leveraging Machine Learning, Computer Vision, and Web Development to build real-world solutions for environmental sustainability.
+                </p>
+
+                <!-- Skill Badges -->
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                    <span class="badge bg-light text-dark border px-3 py-2"><i class="fa-solid fa-brain me-1 text-primary"></i> Artificial Intelligence</span>
+                    <span class="badge bg-light text-dark border px-3 py-2"><i class="fa-solid fa-eye me-1 text-success"></i> Computer Vision</span>
+                    <span class="badge bg-light text-dark border px-3 py-2"><i class="fa-solid fa-code me-1 text-info"></i> Full-Stack Web Dev</span>
+                    <span class="badge bg-light text-dark border px-3 py-2"><i class="fa-brands fa-python me-1 text-warning"></i> Flask & PyTorch / Keras</span>
+                </div>
+
+                <hr class="my-4" style="border-color: var(--border-color);">
+
+                <!-- Contact Channels -->
+                <h4 class="fw-bold mb-3 text-start text-center">Get in Touch</h4>
+                <div class="row g-3 justify-content-center">
+                    <div class="col-sm-6">
+                        <a target="_blank" href="mailto:Abhisheksigh83680@gmail.com" class="card h-100 text-decoration-none border p-3 custom-card hover-lift">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="card-icon-wrapper" style="width: 42px; height: 42px; font-size: 1.1rem;">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="text-start overflow-hidden">
+                                    <div class="small text-muted fw-bold">Email Me</div>
+                                    <div class="text-dark font-weight-bold text-truncate" style="font-size: 0.9rem; font-weight:600;">Abhisheksigh83680@gmail.com</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <a target="_blank" href="https://www.linkedin.com/in/abhishek-singh-859b3526b" class="card h-100 text-decoration-none border p-3 custom-card hover-lift">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="card-icon-wrapper" style="width: 42px; height: 42px; font-size: 1.1rem; background: #e0f2fe; color: #0284c7;">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                </div>
+                                <div class="text-start overflow-hidden">
+                                    <div class="small text-muted fw-bold">Connect on LinkedIn</div>
+                                    <div class="text-dark font-weight-bold text-truncate" style="font-size: 0.9rem; font-weight:600;">Abhishek Singh</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-
-   
-
+</div>
 {% endblock body %}

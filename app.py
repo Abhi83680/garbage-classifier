@@ -16,7 +16,8 @@ app.config['UPLOAD_FOLDER'] = 'uploads'
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
 # -------------------- Load Model -------------------- #
-model_path = r'D:\IWI code\Test\garbage-classifier\model\model.h5'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, 'model', 'model.h5')
 model = load_model(model_path)
 class_names = ['cardboard', 'glass', 'metal', 'paper', 'plastic', 'trash']
 
